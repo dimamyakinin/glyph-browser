@@ -1,0 +1,273 @@
+/* Shared by YouTube's website, mobile layout and embedded player. */
+:root {
+  --glyph-yt-grid: radial-gradient(circle, #1a1a1a 1px, transparent 1.25px);
+  --glyph-yt-red: #d71921;
+  --glyph-yt-radius: 16px;
+  --glyph-yt-mono: "Space Mono", monospace;
+  color-scheme: dark;
+  background-color: var(--glyph-bg);
+
+  --yt-spec-base-background: var(--glyph-bg) !important;
+  --yt-spec-raised-background: var(--glyph-surface) !important;
+  --yt-spec-menu-background: var(--glyph-surface) !important;
+  --yt-spec-inverted-background: var(--glyph-text) !important;
+  --yt-spec-additive-background: var(--glyph-raised) !important;
+  --yt-spec-outline: var(--glyph-line) !important;
+  --yt-spec-10-percent-layer: var(--glyph-raised) !important;
+  --yt-spec-touch-response: var(--glyph-text) !important;
+  --yt-spec-text-primary: var(--glyph-text) !important;
+  --yt-spec-text-secondary: var(--glyph-secondary) !important;
+  --yt-spec-text-disabled: var(--glyph-muted) !important;
+  --yt-spec-text-primary-inverse: var(--glyph-bg) !important;
+  --yt-spec-call-to-action: var(--glyph-text) !important;
+  --yt-spec-suggested-action: var(--glyph-raised) !important;
+  --yt-spec-suggested-action-inverse: var(--glyph-text) !important;
+  --yt-spec-icon-active-other: var(--glyph-text) !important;
+  --yt-spec-icon-inactive: var(--glyph-secondary) !important;
+  --yt-spec-wordmark-text: var(--glyph-text) !important;
+  --yt-spec-static-brand-red: var(--glyph-yt-red) !important;
+  --yt-spec-static-brand-white: var(--glyph-text) !important;
+  --yt-spec-brand-button-background: var(--glyph-text) !important;
+  --yt-spec-brand-link-text: var(--glyph-link) !important;
+  --yt-spec-badge-chip-background: var(--glyph-raised) !important;
+  --yt-spec-themed-blue: var(--glyph-link) !important;
+
+  --ytd-searchbox-background: var(--glyph-raised) !important;
+  --ytd-searchbox-legacy-border-color: var(--glyph-line) !important;
+  --ytd-searchbox-legacy-border-shadow-color: transparent !important;
+  --ytd-searchbox-legacy-button-color: var(--glyph-surface) !important;
+  --ytd-searchbox-legacy-button-border-color: var(--glyph-line) !important;
+  --ytd-searchbox-legacy-button-hover-color: var(--glyph-raised) !important;
+  --ytd-searchbox-legacy-button-hover-border-color: var(--glyph-secondary) !important;
+  --ytd-searchbox-text-color: var(--glyph-text) !important;
+  --ytd-searchbox-focus-border-color: var(--glyph-secondary) !important;
+}
+
+body:has(:is(ytd-app, ytm-app, #movie_player)) {
+  margin: 0;
+  background-color: var(--glyph-bg) !important;
+  color: var(--glyph-text);
+  font-family: var(--glyph-font);
+}
+
+:is(ytd-app, ytm-app, ytm-app #content) {
+  background-color: var(--glyph-bg) !important;
+  background-image: var(--glyph-yt-grid);
+  background-size: 32px 32px;
+  color: var(--glyph-text);
+  font-family: var(--glyph-font);
+}
+
+/* The page grid sits behind the content and under the sticky chrome. */
+ytd-app :is(ytd-page-manager, ytd-browse, ytd-search, ytd-watch-flexy,
+  ytd-shorts, ytd-playlist-page, ytd-rich-grid-renderer, #page-header-banner) {
+  background-color: transparent !important;
+}
+
+ytd-app :is(#masthead-container, ytd-masthead #background, #guide-inner-content,
+  ytd-mini-guide-renderer, ytd-feed-filter-chip-bar-renderer #chips-wrapper,
+  ytd-search-header-renderer) {
+  background-color: var(--glyph-surface) !important;
+  border-color: var(--glyph-line) !important;
+}
+
+ytd-masthead #background {
+  box-shadow: inset 0 -1px var(--glyph-line);
+}
+
+/* The mobile layout also ships colors directly on its components. */
+html:has(ytm-app) {
+  background-color: var(--glyph-bg) !important;
+}
+
+ytm-app :is(ytm-mobile-topbar-renderer, ytm-pivot-bar-renderer, ytm-search-box,
+  ytm-mobile-topbar-renderer .mobile-topbar-header,
+  .feed-nudge-content-wrapper, .ytmDrawerLayoutContainerDrawerLayout,
+  ytm-consent-bump-v2-renderer .eom-dialog, ytm-select) {
+  background-color: var(--glyph-surface) !important;
+  border-color: var(--glyph-line) !important;
+  color: var(--glyph-text) !important;
+}
+
+ytm-app :is(.feed-nudge-content-wrapper, ytm-consent-bump-v2-renderer .eom-dialog) {
+  border-radius: var(--glyph-yt-radius);
+}
+
+ytm-app :is(.search-bar-entry-point-button, .ytSpecButtonShapeNextTonal.ytSpecButtonShapeNextMono,
+  .yt-spec-button-shape-next--tonal.yt-spec-button-shape-next--mono) {
+  background-color: var(--glyph-raised) !important;
+  color: var(--glyph-text) !important;
+}
+
+ytm-app :is(ytm-mobile-topbar-renderer, ytm-pivot-bar-renderer, .search-bar-entry-point-button,
+  ytm-consent-bump-v2-renderer, .ytmDrawerLayoutContainerDrawerLayout) :is(c3-icon, yt-icon) {
+  color: var(--glyph-text) !important;
+}
+
+ytm-mobile-topbar-renderer svg[id^="yt-ringo"] :is(path, g)[fill]:where(
+  [fill="#000" i], [fill="#000000" i], [fill="#0f0f0f" i]) {
+  fill: var(--glyph-text);
+}
+
+ytm-app .feed-nudge-content-wrapper :is(h1, h2, h3, p, .feed-nudge-title, .feed-nudge-description),
+ytm-consent-bump-v2-renderer .eom-dialog :where(*):not(
+  :is(a, button, [role="button"], a *, button *, [role="button"] *, svg, svg *)) {
+  color: var(--glyph-text) !important;
+}
+
+:is(ytd-searchbox #container, yt-searchbox .ytSearchboxComponentInputBox) {
+  background-color: var(--glyph-raised) !important;
+  border-color: var(--glyph-line) !important;
+  box-shadow: none !important;
+}
+
+:is(ytd-searchbox #container, yt-searchbox .ytSearchboxComponentInputBox):focus-within {
+  border-color: var(--glyph-secondary) !important;
+}
+
+:is(ytd-searchbox #search-icon-legacy, yt-searchbox .ytSearchboxComponentSearchButton,
+  yt-searchbox .ytSearchboxComponentSuggestionsContainer) {
+  background-color: var(--glyph-surface) !important;
+  border-color: var(--glyph-line) !important;
+}
+
+:is(ytd-app, ytm-app) :is(input, textarea, #contenteditable-root, select) {
+  color: var(--glyph-text) !important;
+  caret-color: var(--glyph-text);
+  font-family: var(--glyph-font) !important;
+}
+
+:is(ytd-app, ytm-app) :is(input, textarea)::placeholder {
+  color: var(--glyph-muted) !important;
+}
+
+:is(ytd-app, ytm-app) :is(yt-formatted-string, yt-attributed-string, .yt-core-attributed-string,
+  .yt-core-button-view-model__text, .yt-spec-button-shape-next__button-text-content,
+  .ytSpecButtonShapeNextButtonTextContent, .yt-chip-shape__text, .yt-list-item-view-model__title,
+  #video-title, #video-title-link, .yt-lockup-metadata-view-model__title,
+  .yt-content-metadata-view-model__metadata-row, .ytLockupMetadataViewModelTitle,
+  .ytContentMetadataViewModelMetadataRow, .ytPageHeaderViewModelTitle, h1, h2, h3,
+  tp-yt-paper-item, tp-yt-paper-listbox, tp-yt-paper-tab, yt-tab-shape,
+  .ytSearchboxComponentSuggestionsContainer) {
+  font-family: var(--glyph-font) !important;
+}
+
+:is(.yt-spec-button-shape-next--filled.yt-spec-button-shape-next--mono,
+  .yt-spec-button-shape-next--filled.yt-spec-button-shape-next--call-to-action,
+  .ytSpecButtonShapeNextFilled:is(.ytSpecButtonShapeNextMono, .ytSpecButtonShapeNextCallToAction),
+  ytd-feed-filter-chip-bar-renderer yt-chip-cloud-chip-renderer[selected],
+  yt-chip-cloud-chip-renderer[chip-style="STYLE_HOME_FILTER"][selected],
+  .ytChipShapeSelected) {
+  background-color: var(--glyph-text) !important;
+  color: var(--glyph-bg) !important;
+}
+
+:is(.yt-spec-button-shape-next--filled.yt-spec-button-shape-next--mono,
+  .yt-spec-button-shape-next--filled.yt-spec-button-shape-next--call-to-action,
+  .ytSpecButtonShapeNextFilled:is(.ytSpecButtonShapeNextMono, .ytSpecButtonShapeNextCallToAction)):hover {
+  background-color: #d8d8d8 !important;
+}
+
+:is(ytd-guide-entry-renderer[active], ytd-mini-guide-entry-renderer[is-active]) {
+  --yt-spec-additive-background: var(--glyph-raised) !important;
+}
+
+ytd-guide-entry-renderer[active] #endpoint {
+  background: var(--glyph-raised) radial-gradient(circle, var(--glyph-text) 2px, transparent 3px)
+    right 12px center / 6px 6px no-repeat;
+  padding-inline-end: 24px;
+}
+
+ytd-guide-entry-renderer #endpoint {
+  border-radius: 12px;
+}
+
+ytd-guide-entry-renderer[active]:dir(rtl) #endpoint {
+  background-position: left 12px center;
+}
+
+:is(ytd-app, ytm-app) :is(ytd-thumbnail a#thumbnail, ytd-playlist-thumbnail,
+  yt-thumbnail-view-model, .ytThumbnailViewModelImage, ytd-backstage-post-renderer,
+  #description.ytd-watch-metadata, ytd-playlist-panel-renderer #container,
+  ytd-engagement-panel-title-header-renderer, ytd-engagement-panel-section-list-renderer,
+  ytm-item-section-renderer[section-identifier="comment-item-section"]) {
+  border-radius: var(--glyph-yt-radius) !important;
+}
+
+:is(ytd-app, ytm-app) :is(#description.ytd-watch-metadata, ytd-playlist-panel-renderer #container,
+  ytd-backstage-post-renderer, ytd-engagement-panel-section-list-renderer[visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"],
+  ytm-item-section-renderer[section-identifier="comment-item-section"]) {
+  background-color: var(--glyph-surface) !important;
+  border-color: var(--glyph-line) !important;
+}
+
+#description.ytd-watch-metadata {
+  box-shadow: inset 0 0 0 1px var(--glyph-line);
+}
+
+ytd-app #description.ytd-watch-metadata:hover {
+  background-color: var(--glyph-raised) !important;
+}
+
+:is(ytd-app, ytm-app) :is(tp-yt-paper-dialog, ytd-menu-popup-renderer, ytd-multi-page-menu-renderer,
+  yt-sheet-view-model, ytm-menu-popup-renderer, ytm-bottom-sheet-renderer,
+  .ytContextualSheetLayoutBottomSheetContainer, .yt-spec-contextual-sheet-layout__content,
+  .sbsb_a, .gstl_50 .sbdd_b) {
+  background-color: var(--glyph-surface) !important;
+  border-color: var(--glyph-line) !important;
+  border-radius: var(--glyph-yt-radius) !important;
+  box-shadow: inset 0 0 0 1px var(--glyph-line), 0 12px 32px rgb(0 0 0 / 55%);
+}
+
+:is(ytd-app, ytm-app) :is(a, button, input, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--glyph-secondary);
+  outline-offset: -2px;
+}
+
+:is(ytd-app, ytm-app) :is(ytd-thumbnail-overlay-time-status-renderer #text,
+  .yt-badge-shape--thumbnail-badge, .ytThumbnailOverlayBadgeViewModelBadge) {
+  font-family: var(--glyph-yt-mono) !important;
+}
+
+/* Keep the player artwork intact, including its own caption settings. */
+.html5-video-player {
+  --ytp-cairo-red: var(--glyph-yt-red);
+  --ytp-cairo-pink: var(--glyph-yt-red);
+}
+
+.html5-video-player :is(.ytp-play-progress, .ytp-scrubber-button, .ytp-swatch-background-color) {
+  background: var(--glyph-yt-red) !important;
+}
+
+.html5-video-player .ytp-menuitem[aria-checked="true"] .ytp-menuitem-toggle-checkbox,
+.html5-video-player .ytp-live-badge[aria-disabled="true"]::before {
+  background-color: var(--glyph-yt-red) !important;
+}
+
+.html5-video-player :is(.ytp-large-play-button-bg, .ytp-big-play-button-bg) {
+  fill: var(--glyph-yt-red) !important;
+}
+
+.html5-video-player :is(.ytp-settings-menu, .ytp-contextmenu, .ytp-panel-menu),
+.html5-video-player .ytp-tooltip:not(.ytp-preview) .ytp-tooltip-text {
+  background-color: var(--glyph-surface) !important;
+  color: var(--glyph-text) !important;
+  border-radius: 10px;
+}
+
+.html5-video-player :is(.ytp-settings-menu, .ytp-contextmenu) {
+  box-shadow: inset 0 0 0 1px var(--glyph-line);
+}
+
+.html5-video-player :is(.ytp-menuitem-label, .ytp-menuitem-content, .ytp-title-link) {
+  font-family: var(--glyph-font);
+}
+
+.html5-video-player :is(.ytp-time-display, .ytp-tooltip-duration) {
+  font-family: var(--glyph-yt-mono);
+}
+
+.html5-video-player :is(.ytp-menuitem, button, a):focus-visible {
+  outline: 2px solid var(--glyph-text);
+  outline-offset: -3px;
+}

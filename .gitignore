@@ -1,0 +1,24 @@
+# Browser profiles, private exports and generated files
+node_modules/
+dist/
+*.zip
+*.crx
+*.pem
+*.log
+Cached Theme.pak
+.DS_Store
+Thumbs.db
+.env
+.env.*
+profile/
+profiles/
+Default/
+Local State
+Preferences
+Secure Preferences
+Cookies*
+Login Data*
+History*
+Sessions/
+Local Extension Settings/
+glyph-pins*.json

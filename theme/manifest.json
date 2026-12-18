@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "version": "1.0.0",
+  "name": "Glyph",
+  "description": "Монохромная тема Chromium в стиле оболочки Glyph.",
+  "theme": {
+    "images": {
+      "theme_ntp_background": {
+        "100": "images/grid.png",
+        "200": "images/grid@2x.png"
+      }
+    },
+    "colors": {
+      "frame": [0, 0, 0],
+      "frame_inactive": [14, 14, 14],
+      "frame_incognito": [14, 14, 14],
+      "frame_incognito_inactive": [0, 0, 0],
+      "background_tab": [0, 0, 0],
+      "background_tab_inactive": [14, 14, 14],
+      "tab_background_text": [176, 176, 176],
+      "tab_background_text_inactive": [140, 140, 140],
+      "tab_text": [242, 242, 242],
+      "toolbar": [26, 26, 26],
+      "toolbar_text": [242, 242, 242],
+      "toolbar_button_icon": [205, 205, 205],
+      "omnibox_background": [14, 14, 14],
+      "omnibox_text": [242, 242, 242],
+      "bookmark_text": [205, 205, 205],
+      "ntp_background": [0, 0, 0],
+      "ntp_text": [242, 242, 242],
+      "ntp_link": [205, 205, 205]
+    },
+    "properties": {
+      "ntp_background_alignment": "top left",
+      "ntp_background_repeat": "repeat",
+      "ntp_logo_alternate": 1
+    }
+  }
+}

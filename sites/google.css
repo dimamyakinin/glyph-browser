@@ -1,0 +1,68 @@
+html:has(#rcnt, #search, #appbar),
+html body:has(#rcnt, #search, #appbar) {
+  color-scheme: dark;
+  background-color: var(--glyph-bg) !important;
+  color: var(--glyph-text) !important;
+  --COEmY: var(--glyph-link) !important;
+  --Yy3q6e: var(--glyph-visited) !important;
+  --IXoxUe: var(--glyph-secondary) !important;
+  --YLNNHc: var(--glyph-text) !important;
+  --bbQxAb: var(--glyph-muted) !important;
+  --xhUGwc: var(--glyph-bg) !important;
+  --XKMDxc: var(--glyph-line) !important;
+}
+
+body:has(#rcnt, #search, #appbar) :is(#cnt, #rcnt, #center_col, #search, #appbar, #top_nav, #botstuff) {
+  background-color: var(--glyph-bg) !important;
+}
+
+body:has(#rcnt, #search, #appbar) :is(#searchform, #fbar, #footcnt) {
+  background-color: var(--glyph-surface) !important;
+  border-color: var(--glyph-line) !important;
+  color: var(--glyph-secondary) !important;
+}
+
+body:has(#rcnt, #search, #appbar) :is(#appbar, #top_nav, #botstuff) {
+  border-color: var(--glyph-line) !important;
+}
+
+#searchform :is(form[role="search"], #tsf) :is(.RNNXgb, .aajZCb, .UUbT9) {
+  background-color: var(--glyph-raised) !important;
+  border-color: var(--glyph-line) !important;
+  box-shadow: none !important;
+}
+
+#searchform :is(input, textarea) { color: var(--glyph-text) !important; }
+#searchform :is(form[role="search"], #tsf) :is(.RNNXgb:focus-within, .RNNXgb:hover) { border-color: #606060 !important; }
+
+#search a:has(h3) { color: var(--glyph-link) !important; }
+#search a:visited:has(h3) { color: var(--glyph-visited) !important; }
+#search a h3 { color: inherit !important; font-family: var(--glyph-font) !important; }
+
+#search :is(cite, .LC20lb + span, .VwiC3b, .yXK7lf, .MUxGbd, .B6fmyf) {
+  color: var(--glyph-secondary) !important;
+}
+
+#rcnt :is(#rhs .kp-wholepage, #rhs .knowledge-panel, .related-question-pair) {
+  border-color: var(--glyph-line) !important;
+}
+
+html body [data-glyph-google-surface="0"] {
+  background-color: var(--glyph-bg) !important;
+}
+
+html body [data-glyph-google-surface="14"] {
+  background-color: var(--glyph-surface) !important;
+}
+
+html body [data-glyph-google-surface="26"] {
+  background-color: var(--glyph-raised) !important;
+}
+
+html body [data-glyph-google-surface="42"] {
+  background-color: var(--glyph-line) !important;
+}
+
+html body [style*="--glyph-google-gradient:"] {
+  background-image: var(--glyph-google-gradient) !important;
+}

@@ -1,0 +1,16 @@
+name: Check Glyph Browser
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test tests/*.test.cjs
+      - run: find new-tab sites scripts -name '*.js' -exec node --check {} \;
+      - run: bash -n scripts/install-linux.sh scripts/package.sh
+      - run: bash scripts/package.sh

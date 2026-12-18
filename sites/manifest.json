@@ -1,0 +1,51 @@
+{
+  "manifest_version": 3,
+  "name": "Glyph — оформление сайтов",
+  "description": "Оформление результатов Google и страниц YouTube в стиле Glyph.",
+  "version": "1.2.0",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/search*",
+        "https://www.google.ru/search*",
+        "https://google.com/search*",
+        "https://google.ru/search*"
+      ],
+      "css": ["glyph.css", "google.css"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.google.com/search*",
+        "https://www.google.ru/search*",
+        "https://google.com/search*",
+        "https://google.ru/search*"
+      ],
+      "js": ["google-surfaces.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://*.youtube.com/*",
+        "https://*.youtube-nocookie.com/embed/*"
+      ],
+      "css": ["glyph.css", "youtube.css"],
+      "all_frames": true,
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
+      "js": ["youtube-appearance.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://music.youtube.com/*", "https://studio.youtube.com/*"],
+      "css": ["youtube-apps.css"],
+      "run_at": "document_start"
+    }
+  ]
+}

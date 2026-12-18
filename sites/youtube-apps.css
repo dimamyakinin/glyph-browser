@@ -1,0 +1,111 @@
+/* Music and Studio use separate component libraries and theme tokens. */
+:root:has(ytmusic-app) {
+  --ytmusic-color-black1: var(--glyph-bg) !important;
+  --ytmusic-color-black2: var(--glyph-surface) !important;
+  --ytmusic-color-black3: var(--glyph-raised) !important;
+  --ytmusic-color-black4: var(--glyph-line) !important;
+  --ytmusic-color-white1: var(--glyph-text) !important;
+  --ytmusic-color-white2: var(--glyph-secondary) !important;
+  --ytmusic-color-white3: var(--glyph-muted) !important;
+}
+
+ytmusic-app {
+  background: var(--glyph-bg) var(--glyph-yt-grid) 0 0 / 32px 32px !important;
+  color: var(--glyph-text);
+  font-family: var(--glyph-font);
+}
+
+ytmusic-app :is(#background, #main-panel, #content-container, ytmusic-browse-response) {
+  background-color: transparent !important;
+}
+
+ytmusic-browse-response #background.immersive-background {
+  filter: grayscale(85%);
+  opacity: 0.48;
+}
+
+ytmusic-app :is(ytmusic-nav-bar, ytmusic-guide-renderer, ytmusic-mini-guide-renderer,
+  ytmusic-player-bar, ytmusic-player-queue, ytmusic-menu-popup-renderer, tp-yt-paper-dialog) {
+  background-color: var(--glyph-surface) !important;
+  border-color: var(--glyph-line) !important;
+}
+
+ytmusic-app :is(ytmusic-search-box, ytmusic-menu-popup-renderer, tp-yt-paper-dialog,
+  ytmusic-thumbnail-renderer, ytmusic-responsive-list-item-renderer, ytmusic-player-queue-item) {
+  border-radius: var(--glyph-yt-radius) !important;
+}
+
+ytmusic-app :is(ytmusic-search-box #suggestion-list, ytmusic-search-box .search-box, #search-input) {
+  background-color: var(--glyph-raised) !important;
+  color: var(--glyph-text);
+}
+
+ytmusic-app :is(.title, .subtitle, yt-formatted-string, yt-attributed-string,
+  .yt-core-attributed-string, .yt-spec-button-shape-next__button-text-content, input) {
+  font-family: var(--glyph-font) !important;
+}
+
+ytmusic-app ytmusic-player-bar .time-info {
+  font-family: var(--glyph-yt-mono) !important;
+}
+
+ytmusic-app ytmusic-player-bar #progress-bar {
+  --paper-slider-active-color: var(--glyph-yt-red) !important;
+  --paper-slider-knob-color: var(--glyph-yt-red) !important;
+}
+
+ytmusic-app :is(ytmusic-player-queue-item[selected], ytmusic-guide-entry-renderer[active]) {
+  background-color: var(--glyph-raised) !important;
+}
+
+:root:has(ytcp-app) {
+  --ytcp-brand-background-solid: var(--glyph-bg) !important;
+  --ytcp-general-background-a: var(--glyph-bg) !important;
+  --ytcp-general-background-b: var(--glyph-surface) !important;
+  --ytcp-general-background-c: var(--glyph-raised) !important;
+  --ytcp-inverted-background: var(--glyph-text) !important;
+  --ytcp-static-overlay-background: var(--glyph-surface) !important;
+  --ytcp-text-primary: var(--glyph-text) !important;
+  --ytcp-text-secondary: var(--glyph-secondary) !important;
+  --ytcp-text-disabled: var(--glyph-muted) !important;
+  --ytcp-text-primary-inverse: var(--glyph-bg) !important;
+  --ytcp-line-divider: var(--glyph-line) !important;
+  --ytcp-container-border-color: var(--glyph-line) !important;
+  --ytcp-icon-color: var(--glyph-secondary) !important;
+  --ytcp-icon-active: var(--glyph-text) !important;
+  --ytcp-call-to-action: var(--glyph-link) !important;
+}
+
+ytcp-app {
+  background: var(--glyph-bg) var(--glyph-yt-grid) 0 0 / 32px 32px !important;
+  color: var(--glyph-text);
+  font-family: var(--glyph-font);
+}
+
+ytcp-app :is(ytcp-header, ytcp-navigation-drawer, ytcp-video-row, ytcp-table-header,
+  ytcp-analytics-card, ytcp-dashboard-card, ytcp-dialog, tp-yt-paper-dialog,
+  ytcp-text-menu, tp-yt-paper-listbox) {
+  background-color: var(--glyph-surface) !important;
+  color: var(--glyph-text);
+  border-color: var(--glyph-line) !important;
+}
+
+ytcp-app :is(ytcp-analytics-card, ytcp-dashboard-card, ytcp-dialog, tp-yt-paper-dialog,
+  ytcp-text-menu, ytcp-search-box, ytcp-dropdown-trigger) {
+  border-radius: var(--glyph-yt-radius) !important;
+  border-color: var(--glyph-line) !important;
+}
+
+ytcp-app :is(ytcp-button, ytcp-ve, yt-formatted-string, .yt-core-attributed-string,
+  h1, h2, h3, button, input, textarea, [contenteditable="true"]) {
+  font-family: var(--glyph-font) !important;
+}
+
+ytcp-app :is(input, textarea, [contenteditable="true"]) {
+  color: var(--glyph-text);
+  caret-color: var(--glyph-text);
+}
+
+ytcp-app :is(ytcp-navigation-drawer a[aria-current="page"], ytcp-ve[aria-selected="true"]) {
+  background-color: var(--glyph-raised) !important;
+}

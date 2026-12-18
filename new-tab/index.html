@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Новая вкладка</title>
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/glyph-16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/glyph-32.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="new-tab.js" defer></script>
+  <script src="pinned.js" defer></script>
+</head>
+<body>
+  <main class="start">
+    <header class="clock">
+      <time id="time" class="time"></time>
+      <p id="date" class="date"></p>
+    </header>
+
+    <form id="search" class="search" role="search">
+      <svg class="search-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <circle cx="10.5" cy="10.5" r="5.5"/>
+        <path d="m15 15 4 4"/>
+      </svg>
+      <input id="query" type="text" aria-label="Поиск или адрес" placeholder="Поиск или адрес" autocomplete="off" spellcheck="false" required>
+      <button type="submit" aria-label="Перейти">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4.5 12h14m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+        </svg>
+      </button>
+    </form>
+    <p id="status" class="status" role="status"></p>
+    <p class="hint"><kbd>Ctrl L</kbd> <span>Адресная строка</span></p>
+
+    <section class="pinned" aria-labelledby="pinned-title">
+      <h1 id="pinned-title">Закреплённые сайты</h1>
+      <ul id="pinned-list" class="pinned-grid">
+        <li>
+          <button id="pin-add" class="pin-tile" type="button" disabled>
+            <span class="pin-disc">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            </span>
+            <span class="pin-label">Добавить</span>
+          </button>
+        </li>
+      </ul>
+      <p id="pinned-status" class="status" role="status"></p>
+    </section>
+  </main>
+
+  <dialog id="pin-dialog" class="pin-dialog" aria-labelledby="pin-dialog-title">
+    <form id="pin-form">
+      <h2 id="pin-dialog-title"></h2>
+      <label for="pin-url">Адрес сайта</label>
+      <input id="pin-url" type="text" inputmode="url" placeholder="example.com" required autofocus>
+      <label for="pin-name">Название</label>
+      <input id="pin-name" type="text" maxlength="80" placeholder="Можно оставить пустым">
+      <p id="pin-error" class="status" role="status"></p>
+      <div class="pin-actions">
+        <button id="pin-remove" type="button" class="pin-remove">Убрать</button>
+        <button id="pin-cancel" type="button">Отмена</button>
+        <button id="pin-save" type="submit">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="pin-template">
+    <li class="pin-item">
+      <a class="pin-tile">
+        <span class="pin-disc">
+          <svg class="pin-placeholder" aria-hidden="true" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="8"/>
+            <ellipse cx="12" cy="12" rx="3.5" ry="8"/>
+            <path d="M4 12h16"/>
+          </svg>
+          <canvas class="pin-icon" aria-hidden="true" hidden></canvas>
+        </span>
+        <span class="pin-label"></span>
+      </a>
+      <button class="pin-edit" type="button">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="m5 15 10-10 4 4L9 19l-5 1zM13 7l4 4"/>
+        </svg>
+      </button>
+    </li>
+  </template>
+</body>
+</html>
