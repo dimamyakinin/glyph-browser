@@ -1,5 +1,7 @@
 # Устройство и разработка
 
+**Русский** · [English](DEVELOPMENT.en.md) · [README](../README.md#russian)
+
 Три независимых компонента Manifest V3. Сборщика, пакетов npm, сервера и аналитики нет.
 
 - `theme/manifest.json`: палитра Chromium и растровая точечная сетка.

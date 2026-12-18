@@ -64,6 +64,8 @@
 
 ## Разработка и лицензии
 
+[История изменений](CHANGELOG.md).
+
 Проверки: `node --test tests/*.test.cjs`. Упаковка: `bash scripts/package.sh`.
 
 Код проекта — [MIT](LICENSE), шрифты — [SIL OFL 1.1](new-tab/fonts/OFL.txt). Chromium и сторонние сайты имеют собственные лицензии и не включены в этот репозиторий. Проект не связан с Google.
@@ -171,12 +173,14 @@ The new tab requests `search` for your selected search engine, `storage` for pin
 
 ### Documentation and development
 
-Detailed reference documents are currently in Russian; the English guide above covers installation, tab behavior, transfer, updating, and removal.
+[Changelog](CHANGELOG.en.md).
 
-- [Installation and troubleshooting (RU)](docs/INSTALL.md)
-- [Tab scenarios and manual checks (RU)](docs/TABS.md)
-- [Migration and backups (RU)](docs/MIGRATION.md)
-- [Architecture and permissions (RU)](docs/DEVELOPMENT.md)
+Detailed guides are available in both Russian and English. The links below open the English versions; each guide includes a language switch.
+
+- [Installation and troubleshooting](docs/INSTALL.en.md)
+- [Tab scenarios and manual checks](docs/TABS.en.md)
+- [Migration and backups](docs/MIGRATION.en.md)
+- [Architecture and permissions](docs/DEVELOPMENT.en.md)
 
 Run tests with `node --test tests/*.test.cjs`. Package a release with `bash scripts/package.sh`. GitHub Actions also checks JavaScript syntax and packaging. Automated checks do not replace manual browser testing.
 

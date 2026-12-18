@@ -7,7 +7,7 @@ from zipfile import ZipFile, ZIP_DEFLATED
 root=Path.cwd()
 out=root/'dist/glyph-browser-v1.0.0.zip'
 out.parent.mkdir(exist_ok=True)
-allowed=('theme','new-tab','sites','docs','scripts','tests','README.md','LICENSE','CHANGELOG.md','preview.png')
+allowed=('theme','new-tab','sites','docs','scripts','tests','README.md','LICENSE','CHANGELOG.md','CHANGELOG.en.md','preview.png')
 with ZipFile(out,'w',ZIP_DEFLATED) as z:
     for name in allowed:
         item=root/name
